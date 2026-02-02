@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Xóa sách</title>
+</head>
+<body>
+	<h1>Xóa sách</h1>
+	<p>Bạn có chắc chắn muốn xóa sách: <b th:text="${book.title}"></b> của tác giả <b th:text="${book.author}"></b>?</p>
+	<form th:action="@{'/books/delete/' + ${book.id}}" method="post">
+		<button type="submit">Xóa</button>
+		<a th:href="@{/books}">Hủy</a>
+	</form>
+</body>
+</html>
